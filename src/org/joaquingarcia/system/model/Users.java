@@ -23,9 +23,31 @@ public class Users {
     private String email;
     private String user;
     private String password;
-    private String id_user;
+    private String idUser;
 
     //constructores
+    public Users(){
+        
+    }
+
+    public Users(String name, String lastname, String email, String user, String password, String id_user) {
+        this.name = name;
+        this.lastname = lastname;
+        this.email = email;
+        this.user = user;
+        this.password = password;
+        this.idUser = id_user;
+    }
+
+    public Users(String name, String lastname, String email, String user, String id_user) {
+        this.name = name;
+        this.lastname = lastname;
+        this.email = email;
+        this.user = user;
+        this.idUser = id_user;
+    }
+    
+    
     public String getName() {
         return name;
     }
@@ -67,11 +89,11 @@ public class Users {
     }
 
     public String getId_user() {
-        return id_user;
+        return idUser;
     }
 
     public void setId_user(String id_user) {
-        this.id_user = id_user;
+        this.idUser = id_user;
     }
 
     

@@ -15,10 +15,10 @@ CREATE TABLE Users(
 # Uso de contraint para validar estructura e informacion
 DELIMITER $$
 	CREATE PROCEDURE sp_create_users(IN name_p VARCHAR(50),
-									 IN lastname_p VARCHAR(50),
-                                     IN email_p VARCHAR(50),
-                                     IN user_p VARCHAR(25),
-                                     IN password_p VARCHAR(35))
+					 IN lastname_p VARCHAR(50),
+                                         IN email_p VARCHAR(50),
+                                         IN user_p VARCHAR(25),
+                                         IN password_p VARCHAR(35))
 	BEGIN
 		INSERT INTO Users(name, lastname,email,user,password,id_user)
         VALUES(name_p,lastname_p,email_p,user_p,password_p,uuid());
