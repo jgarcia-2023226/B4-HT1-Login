@@ -20,7 +20,7 @@ public class ConexionDB {
     private ConexionDB() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            connection = DriverManager.getConnection("jdbc:mysql://" + Enviroment.LOCATION_SERVICE + "/" + Enviroment.DATA_BASE, Enviroment.USER, Enviroment.PASSWORD);
+            connection = DriverManager.getConnection("jdbc:mysql://");
         } catch (ClassNotFoundException classNotFound) {
             System.out.println("ERROR DE CLASE NO ENCONTRADA ");
         } catch (SQLException sqlException) {
