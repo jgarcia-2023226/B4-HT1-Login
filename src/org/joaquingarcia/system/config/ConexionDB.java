@@ -20,7 +20,7 @@ public class ConexionDB {
     private ConexionDB() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            connection = DriverManager.getConnection("jdbc:mysql://");
+            connection = DriverManager.getConnection("jdbc:mysql://" + Enviroment.LOCATION_SERVICE + "/" + Enviroment.DATA_BASE, Enviroment.USER, Enviroment.PASSWORD);
         } catch (ClassNotFoundException classNotFound) {
             System.out.println("ERROR DE CLASE NO ENCONTRADA ");
         } catch (SQLException sqlException) {
@@ -30,13 +30,6 @@ public class ConexionDB {
         }
     }
 
-    public static ConexionDB getInstanciaConexionDB() {
-        if (instanciaConexionDB == null) {
-            instanciaConexionDB = new ConexionDB();
-        }
-        return instanciaConexionDB;
-    }
-
     public Connection getConnection() {
         return connection;
     }
@@ -44,6 +37,11 @@ public class ConexionDB {
     public void setConnection(Connection connection) {
         this.connection = connection;
     }
-    
-    
+
+    public static ConexionDB getInstanciaConexionDB() {
+        if (instanciaConexionDB == null) {
+            instanciaConexionDB = new ConexionDB();
+        }
+        return instanciaConexionDB;
+    }
 }

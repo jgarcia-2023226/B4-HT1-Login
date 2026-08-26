@@ -29,6 +29,7 @@ public class Users {
     public Users(){
         
     }
+    
 
     public Users(String name, String lastname, String email, String user, String password, String id_user) {
         this.name = name;
@@ -39,12 +40,12 @@ public class Users {
         this.idUser = id_user;
     }
 
-    public Users(String name, String lastname, String email, String user, String id_user) {
+    public Users(String name, String lastname, String email, String user, String password ) {
         this.name = name;
         this.lastname = lastname;
         this.email = email;
         this.user = user;
-        this.idUser = id_user;
+        this.password = password;
     }
     
     

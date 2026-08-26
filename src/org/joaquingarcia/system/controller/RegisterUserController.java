@@ -11,6 +11,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import org.joaquingarcia.system.service.UserService;
+import org.joaquingarcia.system.service.UserStatus;
 import org.joaquingarcia.system.utils.AlertInformation;
 import org.joaquingarcia.system.utils.Validations;
 import org.joaquingarcia.system.utils.ViewFactory;
@@ -35,6 +37,7 @@ public class RegisterUserController implements Initializable {
     private PasswordField pwdConfirmPassword;
     private Validations validate = new Validations();
     private AlertInformation alertInfo = new AlertInformation();
+    private UserService userService = new UserService();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -75,13 +78,48 @@ public class RegisterUserController implements Initializable {
             return;
         }
 
-        if (validate.validateLengthText(user, 25)
-                || validate.validateLengthText(name, 50)
-                || validate.validateLengthText(lastName, 50)
-                || validate.validateLengthText(email, 50)
-                || validate.validateLengthText(password, 50)) {
+        String msgField = "";
+        if (validate.validateLengthText(user, 25) == false) {
+            msgField = "El campo USUARIO es mayor a 25 caracters";
+        }
+        if (validate.validateLengthText(name, 50) == false) {
+            msgField = "El campo NOMBRES es mayor a 50 caracters";
+        }
+        if (validate.validateLengthText(lastName, 50) == false) {
+            msgField = "El campo APELLDIOS es mayor a 50 caracters";
+        }
+        if (validate.validateLengthText(email, 50) == false) {
+            msgField = "El campo EMAIL es mayor a 50 caracters";
             
         }
+        if (validate.validateLengthText(password, 50) == false) {
+            msgField = "El campo PASSWORD es mayor a 50 caracters";
         }
-
+        if(msgField.isEmpty() == false){
+            alertInfo.viewAlert("ERROR", "ERROR DE CAMPO", "ERROR", msgField);
+            return;
+        }
+        
+        if(validate.equalsText(password, confirmPassword) ==false){
+             alertInfo.viewAlert("ERROR", "ERROR DE CONTRASEÑA", "ERROR", "SUS CONTRASEÑAS NO COINCIDEN");
+            return;
+        }
+        
+        UserStatus status =
+        userService.createUser(user, name, lastName, email, password);
+        switch (status) {
+            case UserStatus.ERROR_USER_CREATE -> 
+                  System.out.println("Error al crear en ctrl");
+            case UserStatus.USER_CREATED ->
+                System.out.println("Si se creo el usuario");
+            case UserStatus.FIELDS_EMPTY ->
+                System.out.println("Los campo no estan vacios");
+            case UserStatus.VALUE_LENGTH_INVALID ->
+                System.out.println("Validar longitud  de texto");
+            default -> System.out.println("Error desconocido");
+        }
     }
+    
+   
+   
+}

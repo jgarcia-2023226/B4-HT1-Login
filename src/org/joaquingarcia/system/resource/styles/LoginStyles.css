@@ -14,7 +14,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
     -fx-border-color: #1D1980;
     -fx-border-width: 2px;
     -fx-background-color:white;
-    -fx-text-fill: #1D11980;
+    -fx-text-fill: #66ffcc;
     -fx-border-radius: 15px;
 }
 .link{
@@ -33,7 +33,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
 #btn-login{
     -fx-font-size: 19px;
         -fx-background-color:#B239C4;
-    -fx-border-color: #036aa;
+    -fx-border-color: #66ffcc;
     -fx-font-weight:bold;
     -fx-font-family:"IMPACT";
     -fx-text-fill: white;
