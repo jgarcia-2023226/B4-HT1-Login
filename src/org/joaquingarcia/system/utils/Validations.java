@@ -31,8 +31,27 @@ public class Validations {
     public Boolean validateLengthText(String text, int lengthMax) {
         return text.length() <= lengthMax;
     }
-    
-    public Boolean validarEmail(String Email){
+
+    public Boolean validarEmail(String email) {
+        int dotCount = 0;
+        int arrobeCount = 0;
+        for (int index = 0; index < email.length(); index++) {
+            if (email.charAt(index) == '.') {
+                dotCount++;
+            }
+            if (dotCount > 1) {
+                return false;
+            }
+        }
+//              int dotCount = 0;
+        for (int index = 0; index < email.length(); index++) {
+            if (email.charAt(index) == '@') {
+                arrobeCount++;
+            }
+        }
+        if (arrobeCount != 1) {
+            return false;
+        }
         return true;
     }
 }
