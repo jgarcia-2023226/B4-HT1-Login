@@ -11,4 +11,6 @@ import org.joaquingarcia.system.model.Users;
  */
 public interface UserInterface {
    void create (Users user);
+  
+   Users getUserByEmail(String email);
 }

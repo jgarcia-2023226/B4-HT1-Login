@@ -26,5 +26,42 @@ DELIMITER $$
 DELIMITER ;
 
 
+
 CALL sp_create_users("a","a","a@","a","a123");
 SELECT * FROM Users;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_login_users(
+    IN email_p VARCHAR(50),
+    IN password_p VARCHAR(35)
+)
+BEGIN
+    SELECT *
+    FROM Users
+    WHERE email = email_p
+      AND password = password_p;
+END$$
+
+DELIMITER ;
+
+CALL sp_login_users("a@", "a123");
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_get_user_by_email(
+    IN email_p VARCHAR(50)
+)
+BEGIN
+    SELECT *
+    FROM Users
+    WHERE email = email_p;
+END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+SELECT *
+FROM Users
+WHERE email = "a@";

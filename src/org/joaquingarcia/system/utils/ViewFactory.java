@@ -52,6 +52,11 @@ public class ViewFactory {
                     SceneManager.getInstanciaSceneManager().getStagePrincipal().setResizable(false);
                     scene = loadFileFXML("RegisterView.fxml", 400, 600);
                 }
+                case "mainMenu" -> {
+                    SceneManager.getInstanciaSceneManager().getStagePrincipal().setTitle("MENU PRINCIPAL");
+                    SceneManager.getInstanciaSceneManager().getStagePrincipal().setResizable(false);
+                    scene = loadFileFXML("MainMenuView.fxml", 400, 600);
+                }
                 default ->
                     scene = loadFileFXML("LoginView.fxml", 300, 400);
             }
@@ -65,8 +70,12 @@ public class ViewFactory {
     public void viewLogin() {
         loadScene("login");
     }
-    
-    public void viewRegister(){
+
+    public void viewRegister() {
         loadScene("registrer");
+    }
+
+    public void viewMainMenu() {
+        loadScene("mainMenu");
     }
 }

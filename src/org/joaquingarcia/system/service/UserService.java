@@ -8,6 +8,7 @@ import org.joaquingarcia.system.repository.UserRepository;
 import org.joaquingarcia.system.utils.AlertInformation;
 import org.joaquingarcia.system.utils.Validations;
 import org.joaquingarcia.system.model.Users;
+
 /**
  *
  * @author informatica
@@ -17,7 +18,7 @@ public class UserService {
     private Validations validate = new Validations();
     private AlertInformation alertInfo = new AlertInformation();
     private UserRepository userRepo = new UserRepository();
-    
+
     public UserStatus createUser(String user, String name, String lastName,
             String email, String password) {
         if (validate.emptyText(user) == true
@@ -37,7 +38,11 @@ public class UserService {
         } catch (Exception e) {
             return UserStatus.ERROR_USER_CREATE;
         }
+
     }
-    
+
+    public Users getUserByEmail(String email) {
+        return userRepo.getUserByEmail(email);
+    }
+
 }
-    
